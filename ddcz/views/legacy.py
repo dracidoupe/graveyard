@@ -192,7 +192,6 @@ def print_legacy_router(request, page_category, page_category_second):
         try:
             id = int(id)
         except (ValueError, TypeError):
-            logger.error(f"Invalid ID: {id}")
             return HttpResponseBadRequest("id musí být číslo")
 
     if page_category == "prispevky" and page_category_second == "prispevky" and co:

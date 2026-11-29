@@ -190,7 +190,8 @@ class TestLegacyRedirectErrors(TestCase):
     def test_print_legacy_router_invalid_id(self):
         # This matches the error from Sentry: /code/alchpredmety/alchpredmety_tisk.php?id=535'
         url = "/code/alchpredmety/alchpredmety_tisk.php"
-        response = self.client.get(f"{url}?id=535'")
+        with self.assertNoLogs("ddcz.views.legacy", level="ERROR"):
+            response = self.client.get(f"{url}?id=535'")
         self.assertEqual(response.status_code, 400)
 
     def test_legacy_router_invalid_id(self):
