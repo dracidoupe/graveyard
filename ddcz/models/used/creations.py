@@ -185,18 +185,13 @@ class Author(models.Model):
 
     @property
     def slug(self):
-        return create_slug(self.name)
+        return create_slug(self.name) or "neznamy"
 
     @property
     def profile_url(self):
-        if self.author_type == self.WEBSITE_TYPE:
-            display_name = "web"
-        else:
-            display_name = self.name
-
         return reverse(
             "ddcz:author-detail",
-            kwargs={"author_id": self.pk, "slug": create_slug(display_name)},
+            kwargs={"author_id": self.pk, "slug": self.slug},
         )
 
     def __str__(self):

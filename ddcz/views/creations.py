@@ -352,19 +352,11 @@ def quest_view_redirect_rest(request, quest_id, quest_slug=None, leftover=None):
 
 
 @require_http_methods(["HEAD", "GET"])
-def author_detail(request, author_id, slug):
+def author_detail(request, author_id, slug=None):
     author = get_object_or_404(Author, id=author_id)
 
     if author.slug != slug:
-        return HttpResponsePermanentRedirect(
-            reverse(
-                "ddcz:author-detail",
-                kwargs={
-                    "author_id": author.pk,
-                    "slug": author.slug,
-                },
-            )
-        )
+        return HttpResponsePermanentRedirect(author.profile_url)
 
     return render(
         request,
