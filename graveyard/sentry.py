@@ -12,6 +12,7 @@ def get_sentry_options():
             DjangoIntegration(),
             LoggingIntegration(event_level=logging.ERROR, level=None),
         ],
+        "attach_stacktrace": False,  # Unfortunately stack trace variables leak PII
         "data_collection": {
             "user_info": False,
             "http_bodies": [],
