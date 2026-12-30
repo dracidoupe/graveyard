@@ -22,6 +22,21 @@ class TestAuthorLinkRender(SimpleTestCase):
         self.assertEqual("/autor/1-author/", self.author_user.profile_url)
 
 
+class TestAuthorSlug(SimpleTestCase):
+    def test_unsluggable_name_falls_back(self):
+        author = Author(
+            id=2, author_type=Author.ANONYMOUS_USER_TYPE, anonymous_user_nick="???"
+        )
+
+        self.assertEqual("neznamy", author.slug)
+        self.assertEqual("/autor/2-neznamy/", author.profile_url)
+
+    def test_website_profile_url_uses_website_slug(self):
+        author = Author(id=3, author_type=Author.WEBSITE_TYPE, website="Example.cz")
+
+        self.assertEqual("/autor/3-example-cz/", author.profile_url)
+
+
 class TestAuthorCretionsList(TestCase):
     fixtures = ["pages"]
 

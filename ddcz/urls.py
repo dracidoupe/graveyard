@@ -147,6 +147,7 @@ urlpatterns = [
         views.user_profile,
         name="user-detail",
     ),
+    path("autor/<int:author_id>/", views.author_detail, name="author-detail-by-id"),
     path("autor/<int:author_id>-<slug>/", views.author_detail, name="author-detail"),
     ### User settings
     path("nastaveni/zmena-skinu/", views.change_skin, name="change-skin"),
