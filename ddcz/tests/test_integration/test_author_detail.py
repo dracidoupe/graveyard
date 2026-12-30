@@ -20,7 +20,7 @@ class TestAuthorDetail(TestCase):
 
         self.author = data["author"]
         self.unsluggable_author = Author.objects.create(
-            author_type=Author.ANONYMOUS_USER_TYPE, anonymous_user_nick="???"
+            id=2, author_type=Author.ANONYMOUS_USER_TYPE, anonymous_user_nick="???"
         )
 
     def test_canonical_url_renders(self):
